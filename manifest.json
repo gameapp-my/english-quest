@@ -1,0 +1,15 @@
+{
+  "name": "English Quest – ฝึกภาษาอังกฤษทุกทักษะ",
+  "short_name": "English Quest",
+  "description": "เกมฝึกภาษาอังกฤษ อ่าน ฟัง เขียน สนทนา สำหรับวัยทำงานและสายสุขภาพ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f2ed",
+  "theme_color": "#2f7d75",
+  "lang": "th",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
