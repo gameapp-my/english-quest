@@ -16,7 +16,15 @@
     'bathroom/tissue': S(R(10, 34, 44, 22, '#60a5fa', 3) + P('M24 34 Q26 12 33 17 Q38 6 42 34 Z', '#ffffff', 'stroke="#cbd5e1" stroke-width="1.5"') + R(20, 32, 24, 4, '#1e3a8a', 2)),
     'bathroom/water heater': S(R(18, 6, 28, 48, '#e5e7eb', 8) + R(18, 34, 28, 3, '#94a3b8') + C(32, 20, 6, '#38bdf8') + R(24, 54, 5, 7, '#f97316') + R(35, 54, 5, 7, '#3b82f6')),
     'bathroom/drain': S(C(32, 32, 24, '#94a3b8') + C(32, 32, 18, '#cbd5e1') + [[32, 32], [32, 22], [32, 42], [22, 32], [42, 32], [25, 25], [39, 25], [25, 39], [39, 39]].map(p => C(p[0], p[1], 2.8, '#475569')).join('')),
-    'bedroom/mattress': S(R(6, 24, 52, 22, '#93c5fd', 7) + R(14, 28, 36, 2, '#dbeafe') + R(14, 36, 36, 2, '#dbeafe') + R(8, 46, 48, 6, '#78716c', 2)),
+    'bedroom/mattress': S((() => {
+      const ly = x => 28 + (x - 3) * 14 / 27, ry = x => 42 - (x - 30) * 18 / 31; let s = '';
+      s += P('M3 28 L34 12 L61 24 L30 42Z', '#e0f2fe') + P('M3 28 L30 42 L30 56 L3 42Z', '#ffffff') + P('M30 42 L61 24 L61 38 L30 56Z', '#e2e8f0');
+      for (let x = 3; x < 30; x += 6.75) { const x2 = Math.min(x + 3.4, 30); s += P('M' + x + ' ' + ly(x) + ' L' + x2 + ' ' + ly(x2) + ' L' + x2 + ' ' + (ly(x2) + 14) + ' L' + x + ' ' + (ly(x) + 14) + 'Z', '#2563eb'); }
+      for (let x = 30; x < 61; x += 7.75) { const x2 = Math.min(x + 3.9, 61); s += P('M' + x + ' ' + ry(x) + ' L' + x2 + ' ' + ry(x2) + ' L' + x2 + ' ' + (ry(x2) + 14) + ' L' + x + ' ' + (ry(x) + 14) + 'Z', '#1d4ed8'); }
+      s += P('M3 28 L30 42 L61 24', 'none', 'stroke="#93c5fd" stroke-width="2" stroke-linejoin="round"');
+      s += P('M12 26 Q18 14 32 17 Q40 22 30 30 Q20 33 12 26Z', '#fde68a', 'stroke="#b45309" stroke-width="1.4"') + P('M17 25 Q24 20 30 22', 'none', 'stroke="#cbd5e1" stroke-width="1.2"');
+      return s;
+    })()),
     'bedroom/bed sheet': S(R(6, 30, 52, 20, '#a5b4fc', 4) + R(6, 30, 52, 7, '#e0e7ff', 3) + R(6, 50, 5, 6, '#78716c') + R(53, 50, 5, 6, '#78716c')),
     'bedroom/comforter': S(R(6, 20, 52, 30, '#fbbf24', 9) + [22, 32, 42].map(x => R(x, 22, 1.5, 26, '#fef3c7')).join('') + [30, 40].map(y => R(8, y, 48, 1.5, '#fef3c7')).join('')),
     'bedroom/nightstand': S(R(12, 14, 40, 6, '#854d0e', 2) + R(14, 20, 36, 34, '#a16207') + R(18, 24, 28, 12, '#ca8a04') + R(18, 39, 28, 12, '#ca8a04') + C(32, 30, 2, '#fef3c7') + C(32, 45, 2, '#fef3c7')),
@@ -42,7 +50,15 @@
   const bedBase = R(4, 14, 7, 42, '#78350f', 2) + R(4, 44, 56, 6, '#92400e', 2) + R(54, 44, 6, 12, '#78350f', 2);
   const B = {
     /* ที่นอน: แท่งหนาสามมิติ มีกระดุมเย็บบนผิว */
-    'bedroom/mattress': S(P('M4 30 L34 16 L60 26 L30 42Z', '#dbeafe') + P('M4 30 L30 42 L30 54 L4 42Z', '#60a5fa') + P('M30 42 L60 26 L60 38 L30 54Z', '#3b82f6') + [[22, 30], [34, 25], [44, 29], [32, 35]].map(p => C(p[0], p[1], 1.8, '#1d4ed8')).join('') + P('M8 38 L28 48 M32 48 L56 36', 'none', 'stroke="#bfdbfe" stroke-width="1.5"')),
+    'bedroom/mattress': S((() => {
+      const ly = x => 28 + (x - 3) * 14 / 27, ry = x => 42 - (x - 30) * 18 / 31; let s = '';
+      s += P('M3 28 L34 12 L61 24 L30 42Z', '#e0f2fe') + P('M3 28 L30 42 L30 56 L3 42Z', '#ffffff') + P('M30 42 L61 24 L61 38 L30 56Z', '#e2e8f0');
+      for (let x = 3; x < 30; x += 6.75) { const x2 = Math.min(x + 3.4, 30); s += P('M' + x + ' ' + ly(x) + ' L' + x2 + ' ' + ly(x2) + ' L' + x2 + ' ' + (ly(x2) + 14) + ' L' + x + ' ' + (ly(x) + 14) + 'Z', '#2563eb'); }
+      for (let x = 30; x < 61; x += 7.75) { const x2 = Math.min(x + 3.9, 61); s += P('M' + x + ' ' + ry(x) + ' L' + x2 + ' ' + ry(x2) + ' L' + x2 + ' ' + (ry(x2) + 14) + ' L' + x + ' ' + (ry(x) + 14) + 'Z', '#1d4ed8'); }
+      s += P('M3 28 L30 42 L61 24', 'none', 'stroke="#93c5fd" stroke-width="2" stroke-linejoin="round"');
+      s += P('M12 26 Q18 14 32 17 Q40 22 30 30 Q20 33 12 26Z', '#fde68a', 'stroke="#b45309" stroke-width="1.4"') + P('M17 25 Q24 20 30 22', 'none', 'stroke="#cbd5e1" stroke-width="1.2"');
+      return s;
+    })()),
     /* ผ้าปูที่นอน: เตียงคลุมผ้าสีพับขอบ + หมอน */
     'bedroom/bed sheet': S(bedBase + R(10, 32, 46, 12, '#a5b4fc', 3) + R(10, 32, 46, 5, '#e0e7ff', 2) + R(12, 24, 16, 9, '#ffffff', 4) + P('M10 44 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0', '#a5b4fc')),
     /* ผ้านวม: เตียงคลุมผ้านวมหนาลายตาราง */
@@ -59,6 +75,8 @@
     'cleaning/trash bag': S(P('M22 14 L42 14 L38 22 Q58 30 54 52 Q32 62 10 52 Q6 30 26 22Z', '#475569') + R(26, 8, 12, 7, '#334155', 3) + P('M20 36 Q22 48 30 54', 'none', 'stroke="#94a3b8" stroke-width="2.5"') + C(14, 22, 0, '#000')),
     'living/cushion': S(R(6, 10, 52, 44, '#f472b6', 14) + P('M32 32 L10 14 M32 32 L54 14 M32 32 L10 50 M32 32 L54 50', 'none', 'stroke="#db2777" stroke-width="2"') + C(32, 32, 4, '#9d174d') + [[8, 8], [56, 8], [8, 56], [56, 56]].map(p => C(p[0], p[1], 3, '#be185d')).join(''))
   };
+  B['bedroom/pillow'] = S(P('M6 22 Q6 12 16 14 Q32 18 48 14 Q58 12 58 22 L58 44 Q58 54 48 52 Q32 48 16 52 Q6 54 6 44Z', '#f1f5f9', 'stroke="#94a3b8" stroke-width="2"') + P('M14 24 Q32 30 50 24', 'none', 'stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"') + P('M16 40 Q32 34 48 40', 'none', 'stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"'));
+  B['bedroom/blanket'] = S(R(6, 38, 52, 14, '#ef4444', 5) + R(8, 24, 48, 14, '#f87171', 5) + R(10, 10, 44, 14, '#fca5a5', 5) + [18, 30, 42].map(x => R(x, 10, 2, 42, '#fee2e2')).join('') + [17, 31, 45].map(y => R(6, y, 52, 2, '#fee2e2')).join(''));
   Object.keys(B).forEach(k => { A[k] = B[k]; });
   const I = window.EG_ICONS = window.EG_ICONS || {};
   Object.keys(A).forEach(k => { I[k] = A[k]; });
