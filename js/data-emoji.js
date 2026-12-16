@@ -1265,6 +1265,199 @@ gate|⛩️
 hallway|🚶
 surgery|🏥
 operation|⚕️
-appendectomy|🩺
+appendectomy|🔪
+flush|🌊
+faucet|🔧
+cotton swab|☁️
+lotion|🧈
+toothpaste|🦷
+tissue|🤧
+take a nap|💭
+wake up|🌞
+snore|😪
+remote control|🎛️
+shelf|🪵
+extension cord|🪢
+countertop|🍽️
+cutting board|🟫
+ladle|🥘
+wall|⬛
+stairs|⬆️
+dustpan|♻️
+dryer|🔥
+washing machine|🫧
+fold|👚
+hang up|🧷
+cousin|🧑‍🤝‍🧑
+relative|👴
+in-laws|💍
+aunt|👵
+uncle|🧔
+brother|👨‍🦱
+sister|👩‍🦰
+tie|🎀
+skirt|👘
+raincoat|☔
+sneakers|🥿
+fried rice|🍚
+sweet|🍭
+bitter|🍵
+salty|🥨
+pepper|⚫
+lime|🟢
+morning glory|🍃
+friendly|🤗
+rude|🤬
+stressed|🤯
+proud|🏅
+grateful|🥹
+monday|1️⃣
+tuesday|2️⃣
+wednesday|3️⃣
+thursday|4️⃣
+friday|5️⃣
+saturday|6️⃣
+sunday|7️⃣
+early|🐓
+thunder|🌩️
+warm|☀️
+flood|🛶
+summer|🍉
+clinic|⚕️
+market|🛍️
+embassy|🛂
+city hall|🗳️
+apartment|🏘️
+steering wheel|⭕
+clutch|🦿
+side mirror|🔍
+intersection|➕
+speed limit|🔟
+fill up|🛢️
+one-way street|↗️
+platform|🛤️
+one-way ticket|🎟️
+exit|🚶
+baggage claim|🛄
+departure|📤
+arrival|📥
+land|🛬
+check-out|🧾
+bellhop|🛎️
+suite|🌟
+leftovers|🥡
+refill|🔄
+bill|📃
+discount|🔻
+currency|💱
+aisle|🛤️
+withdraw|📤
+loan|💳
+desk|🪑
+photocopier|📑
+stapler|🔗
+shredder|🗑️
+report|📰
+meeting minutes|🗒️
+internet|📡
+share screen|🪟
+click|👆
+usb drive|💽
+security guard|🚔
+head|🧑
+artery|🔴
+respiratory system|🌬️
+nervous system|🕸️
+sore throat|😣
+nausea|🥴
+cramp|🪢
+toothache|🦷
+common cold|🌨️
+tuberculosis|🩻
+measles|🟠
+cough syrup|🍬
+ointment|🫙
+allergic reaction|🥜
+adhesive plaster|🏷️
+intensive care unit|🫀
+outpatient department|🚶
+operating room|🥽
+vip ward|👑
+psychiatry|💭
+consultation room|💬
+head nurse|🎖️
+blood pressure monitor|📟
+needle|📍
+iv set|〰️
+oxygen mask|😮‍💨
+medical tape|📼
+stretcher|🚑
+hospital bed|🛌
+specimen|🥛
+red blood cell|🔴
+hemoglobin|🟥
+ct scan|🌀
+sterile|✨
+secure with tape|📼
+oxygen saturation|💨
+triage|🏷️
+staining|🖌️
+turnaround time|⏳
+circulating nurse|🚶‍♀️
+incision|➖
+sedation|🥱
+spinal anesthesia|🦴
+cesarean section|🧑‍⚕️
+blood transfusion|🅱️
+rr|🌬️
+dnr|⛔
+tx|🩹
+or|🔪
+fiber|🥕
+blood sugar level|🍭
+walker|🚶‍♂️
+sling|🎗️
+muscle strain|💥
+contact lens|🔘
+bite|🍎
+due date|🗓️
+vaccination schedule|💉
+delivery date|🚚
+quarterly report|📆
+tour package|🎒
+below|👇
+east|🌅
+west|🌇
+take a nap|🕑
+countertop|🔳
+relative|👨‍👩‍👧
+aunt|👩‍🦳
+cousin|👫
+fried rice|🥡
+bitter|😖
+warm|🌤️
+market|🥕
+round-trip ticket|🔄
+check-in counter|🧑‍💼
+bellhop|🛗
+leftovers|🍲
+loan|🏦
+currency|💴
+desk|🧑‍💻
+employer|💼
+department|🗂️
+sore throat|🔥
+infection|☣️
+sample|🧪
+vaccination schedule|🗒️
+supply chain|🔗
+negotiation|💬
+confetti|🪩
+there|👈
+that|🫳
+relative|👪
+round-trip ticket|🔁
+loan|📉
+sore throat|🗣️
 `;
 

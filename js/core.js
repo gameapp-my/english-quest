@@ -337,11 +337,20 @@ EG.loadUser = function (key, name) {
   EG.tts.rate = s.rate; EG.tts.voiceURI = s.voice; EG.sfx.on = s.sfx;
   document.documentElement.dataset.fs = s.fs;
   EG.theme.mode = s.theme || 'auto'; EG.store.set('theme', EG.theme.mode); EG.theme.apply();
-  try { sessionStorage.setItem(PFX + 'sess', JSON.stringify({ key, name })); } catch (e) { }
+  /* เก็บการเข้าระบบถาวร: ไม่ออกจากระบบเองเมื่อปิดแอพ จนกว่าจะกด "ออกจากระบบ" */
+  try { localStorage.setItem(PFX + 'sess', JSON.stringify({ key, name })); sessionStorage.removeItem(PFX + 'sess'); } catch (e) { }
 };
 EG.save = function () { if (EG.userKey && EG.D) EG.store.set('d.' + EG.userKey, EG.D); };
-EG.logout = function () { EG.D = null; EG.userKey = null; try { sessionStorage.removeItem(PFX + 'sess'); } catch (e) { } EG.tts.stop(); };
-EG.sessionUser = function () { try { const s = JSON.parse(sessionStorage.getItem(PFX + 'sess')); if (s && EG.auth.users()[s.key]) return s; } catch (e) { } return null; };
+EG.logout = function () { EG.D = null; EG.userKey = null; try { localStorage.removeItem(PFX + 'sess'); sessionStorage.removeItem(PFX + 'sess'); } catch (e) { } EG.tts.stop(); };
+EG.sessionUser = function () { try { const s = JSON.parse(localStorage.getItem(PFX + 'sess')); if (s && EG.auth.users()[s.key]) return s; } catch (e) { } return null; };
+EG.APP_URL = 'https://gameapp-my.github.io/english-quest/';
+EG.share = async function () {
+  const url = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + location.pathname : EG.APP_URL;
+  const data = { title: 'English Quest', text: 'ฝึกภาษาอังกฤษครบทุกทักษะ อ่าน ฟัง เขียน สนทนา ฟรี! ลองเล่นด้วยกัน', url };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); EG.toast('คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย'); }
+  catch (e) { window.prompt('คัดลอกลิงก์นี้ส่งให้เพื่อน', url); }
+};
 
 /* ===== mastery helpers ===== */
 EG.wStat = id => (EG.D && EG.D.words[id]) || { c: 0, w: 0 };

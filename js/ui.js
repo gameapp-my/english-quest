@@ -119,7 +119,8 @@ function enterApp(isNew) {
 }
 function renderTop() {
   const D = EG.D;
-  $('#topr').innerHTML = `<span class="chip fire" title="ฝึกติดต่อกัน">🔥 ${D.streak || 0}</span><button class="icon-btn" id="t-theme" aria-label="เปลี่ยนธีม" title="ธีม: ${EG.theme.label()}">${EG.theme.icon()}</button><a class="avatar" href="#/me" aria-label="โปรไฟล์">${esc(Array.from(EG.userName)[0] || '?').toUpperCase()}</a>`;
+  $('#topr').innerHTML = `<span class="chip fire" title="ฝึกติดต่อกัน">🔥 ${D.streak || 0}</span><button class="icon-btn" id="t-share" aria-label="แชร์ให้เพื่อน" title="แชร์ให้เพื่อน">📤</button><button class="icon-btn" id="t-theme" aria-label="เปลี่ยนธีม" title="ธีม: ${EG.theme.label()}">${EG.theme.icon()}</button><a class="avatar" href="#/me" aria-label="โปรไฟล์">${esc(Array.from(EG.userName)[0] || '?').toUpperCase()}</a>`;
+  $('#t-share').onclick = () => EG.share();
   $('#t-theme').onclick = () => { EG.theme.cycle(); renderTop(); EG.toast('ธีม: ' + EG.theme.label()); };
 }
 function setView(html, tab) {
@@ -290,7 +291,7 @@ function me() {
    <div class="set"><div><b>เสียงเอฟเฟกต์</b></div><label class="sw"><input type="checkbox" id="s-sfx" ${S.sfx ? 'checked' : ''}><i></i></label></div>
    <div class="set"><div><b>แสดงคำแปลไทยในบทสนทนา</b></div><label class="sw"><input type="checkbox" id="s-th" ${S.showTh ? 'checked' : ''}><i></i></label></div>
    <div class="row gap wrap"><button class="btn soft sm" id="s-test">🔊 ทดลองเสียง</button></div></div>
-  <h3 class="sec">บัญชี</h3><div class="card acct"><div class="row gap wrap"><button class="btn soft" id="a-pin">🔑 เปลี่ยน PIN</button><button class="btn soft" id="a-exp">⬇️ สำรองข้อมูล</button><button class="btn soft" id="a-imp">⬆️ กู้คืนข้อมูล</button><input type="file" id="a-file" accept="application/json" hidden></div>
+  <h3 class="sec">บัญชี</h3><div class="card acct"><div class="row gap wrap"><button class="btn soft" id="a-pin">🔑 เปลี่ยน PIN</button><button class="btn soft" id="a-exp">⬇️ สำรองข้อมูล</button><button class="btn soft" id="a-imp">⬆️ กู้คืนข้อมูล</button><button class="btn soft" id="a-share">📤 แชร์ให้เพื่อน</button><input type="file" id="a-file" accept="application/json" hidden></div>
    <div class="row gap wrap"><button class="btn ghost" id="a-reset">🧹 ล้างสถิติทั้งหมด</button><button class="btn ghost danger-t" id="a-del">🗑️ ลบบัญชี</button></div><button class="btn danger block" id="a-out">ออกจากระบบ</button></div>
   <p class="muted sm center">English Quest · ข้อมูลทั้งหมดเก็บในเครื่องนี้</p></div>`, 'me');
   const segSet = (id, key, num) => $$('#' + id + ' button').forEach(b => b.onclick = () => { const v = num ? +b.dataset.v : b.dataset.v; S[key] = v; EG.save(); if (key === 'rate') EG.tts.rate = v; if (key === 'fs') document.documentElement.dataset.fs = v; $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); });
@@ -301,6 +302,7 @@ function me() {
   $('#s-th').onchange = e => { S.showTh = e.target.checked; EG.save(); };
   $('#s-test').onclick = () => EG.tts.say('Hello! Welcome to English Quest. How are you today?');
   $('#a-out').onclick = async () => { if (await EG.confirm('ออกจากระบบ?', 'ออกจากระบบ')) { EG.logout(); location.hash = ''; A.mode = 'login'; A.name = ''; authShell(); } };
+  $('#a-share').onclick = () => EG.share();
   $('#a-pin').onclick = changePin; $('#a-exp').onclick = exportData; $('#a-imp').onclick = () => $('#a-file').click(); $('#a-file').onchange = importData;
   $('#a-reset').onclick = async () => { if (!await EG.confirm('ล้างสถิติ XP เลเวล ความคืบหน้า และเหรียญทั้งหมดของบัญชีนี้? ย้อนกลับไม่ได้', 'ล้างสถิติ', true)) return; const pin = await askPin('ยืนยันด้วย PIN เพื่อล้างสถิติ'); if (pin == null) return; if (!await EG.auth.verifyPin(EG.userKey, pin)) return EG.toast('PIN ไม่ถูกต้อง'); const s = EG.D.settings; EG.D = Object.assign(EG.newData(), { settings: s }); EG.save(); EG.toast('ล้างสถิติแล้ว'); me(); renderTop(); };
   $('#a-del').onclick = async () => { if (!await EG.confirm('ลบบัญชี <b>' + esc(EG.userName) + '</b> และข้อมูลทั้งหมดถาวร? ย้อนกลับไม่ได้', 'ลบบัญชี', true)) return; const pin = await askPin('ยืนยันด้วย PIN เพื่อลบบัญชี'); if (pin == null) return; if (!await EG.auth.verifyPin(EG.userKey, pin)) return EG.toast('PIN ไม่ถูกต้อง'); EG.auth.remove(EG.userKey); EG.logout(); location.hash = ''; A.mode = 'login'; A.name = ''; authShell(); EG.toast('ลบบัญชีแล้ว'); };
