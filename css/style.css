@@ -1,4 +1,4 @@
-﻿/* ───────── English Quest · โมเดิร์นมินิมอล สบายตา ───────── */
+/* ───────── English Quest · โมเดิร์นมินิมอล สบายตา ───────── */
 :root {
   --fs: 1;
   --bg: #f3f2ed; --surface: #fbfaf7; --surface2: #eceae2; --text: #2a2f33; --muted: #6a7177; --line: #dedbd0;
@@ -207,6 +207,6 @@ details summary { cursor: pointer; font-weight: 600 }
   .auth-card .seg { margin: 8px 0 2px } .foot { margin-top: 8px } .auth-top .icon-btn { height: 34px }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important } }
-.ph { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface2); color: var(--muted); font-size: 1rem; font-weight: 700 }
+
 .ei { filter: url(#eq3d) } .ei.art { overflow: visible }
 .we .ei { font-size: 2.3rem } .we { width: 52px }
