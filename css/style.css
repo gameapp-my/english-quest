@@ -1,4 +1,4 @@
-/* ───────── English Quest · โมเดิร์นมินิมอล สบายตา ───────── */
+﻿/* ───────── English Quest · โมเดิร์นมินิมอล สบายตา ───────── */
 :root {
   --fs: 1;
   --bg: #f3f2ed; --surface: #fbfaf7; --surface2: #eceae2; --text: #2a2f33; --muted: #6a7177; --line: #dedbd0;
@@ -94,7 +94,7 @@ button.card { text-align: left; width: 100%; font: inherit }
 
 /* word / phrase rows */
 .wrow, .prow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line) } .wrow:last-child, .prow:last-child { border: 0 }
-.we { font-size: 1.6rem; width: 40px; text-align: center; flex: none } .wt, .pt { display: flex; flex-direction: column; flex: 1; min-width: 0 } .wt span, .pt span { color: var(--muted); font-size: .9rem }
+.ei { display: inline-block; vertical-align: -.12em; color: var(--acc) } .we { font-size: 1.6rem; width: 40px; text-align: center; flex: none } .wt, .pt { display: flex; flex-direction: column; flex: 1; min-width: 0 } .wt span, .pt span { color: var(--muted); font-size: .9rem }
 .mdot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface2); flex: none } .mdot.p { background: var(--acc) } .mdot.m { background: var(--ok) }
 .searchbox input { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-size: 1rem; color: var(--text) }
 .searchbox + .seg { margin-top: 12px }

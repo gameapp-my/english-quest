@@ -136,13 +136,17 @@ EG.tts = {
   EG.GROUPS = window.EG_GROUPS;
   const EMO = {};
   String(window.EG_EMOJI || '').split('\n').forEach(l => { const i = l.indexOf('|'); if (i > 0) EMO[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim(); });
+  const ICONS = window.EG_ICONS || {}, NOPIC = new Set(String(window.EG_NOPIC || '').split('\n'));
   EG.CATS = window.EG_VOCAB.map(c => {
     const words = c.words.trim().split('\n').map(l => l.trim()).filter(Boolean).map(l => {
       const p = l.split('|'); const en = p[0].trim();
       const em0 = (p[2] || '').trim();
       /* pic = มีภาพเฉพาะตัวตั้งแต่ต้น (ใช้ในเกมทายภาพ); คำที่ไม่มีจะเติมอีโมจิจากตาราง EG_EMOJI หรือไอคอนหมวด */
-      const em = em0 || EMO[en.toLowerCase()] || '';
-      return { id: c.id + ':' + en, en, th: (p[1] || '').trim(), em, pic: !!em0, cat: c.id, grp: c.grp };
+      let em = em0 || EMO[en.toLowerCase()] || '', pic = !!em0;
+      /* ภาพต้องตรงคำจริง: มีไอคอน SVG เฉพาะคำ -> ใช้ไอคอน; อิโมจิที่ไม่ตรงความหมาย -> ไม่แสดงภาพ */
+      const key = c.id + '/' + en;
+      if (ICONS[key]) { em = ICONS[key]; pic = true; } else if (NOPIC.has(key)) { em = ''; pic = false; }
+      return { id: c.id + ':' + en, en, th: (p[1] || '').trim(), em, pic, cat: c.id, grp: c.grp };
     });
     return { id: c.id, name: c.name, en: c.en, icon: c.icon, grp: c.grp, words };
   });
