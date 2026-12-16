@@ -47,7 +47,7 @@ EG.startGame = function (id, scope) {
     case 'chat': return EG.games.chat(P);
     case 'read': return EG.games.read(P);
     case 'quiz': return EG.runQuiz(std(g, [['v_en2th', 3], ['v_th2en', 3], ['v_emoji', 1]], 10, P));
-    case 'picture': { const P2 = Object.assign({}, P, { words: P.words.filter(w => w.em) }); if (P2.words.length < 4) { EG.toast('หมวดนี้มีภาพไม่พอ ลองเลือกหมวดอื่นหรือ "ทั้งหมด"'); location.hash = '#/play'; return; } return EG.runQuiz(Object.assign(std(g, [['v_emoji', 1]], 10, P2), { title: g.name + ' · ' + P.label })); }
+    case 'picture': { const P2 = Object.assign({}, P, { words: P.words.filter(w => w.pic) }); if (P2.words.length < 4) { EG.toast('หมวดนี้มีภาพไม่พอ ลองเลือกหมวดอื่นหรือ "ทั้งหมด"'); location.hash = '#/play'; return; } return EG.runQuiz(Object.assign(std(g, [['v_emoji', 1]], 10, P2), { title: g.name + ' · ' + P.label })); }
     case 'odd': return EG.runQuiz(std(g, [['odd', 1]], 10, P));
     case 'hang': return EG.runQuiz(std(g, [['v_hang', 1]], 8, P));
     case 'spell': return EG.runQuiz(std(g, [['v_spell', 3], ['v_scramble', 2]], 10, P));

@@ -172,7 +172,7 @@ function home() {
   const D = EG.D, lv = EG.levelOf(D.xp), today = EG.today(), dd = D.days[today] || { xp: 0, q: 0 }, goal = D.settings.goal;
   const gp = Math.min(1, dd.xp / goal), done = !!D.daily[today];
   const mastered = EG.WORDS.filter(w => EG.isMastered(w.id)).length;
-  const wotd = (() => { const r = EG.seedRng('wotd' + today); const ws = EG.WORDS.filter(w => w.em); return ws[Math.floor(r() * ws.length)]; })();
+  const wotd = (() => { const r = EG.seedRng('wotd' + today); const ws = EG.WORDS.filter(w => w.pic); return ws[Math.floor(r() * ws.length)]; })();
   const hh = new Date().getHours(), greet = hh < 12 ? 'อรุณสวัสดิ์' : hh < 17 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนเย็น';
   const weak = EG.weakWords(60).length;
   const hist = D.hist.slice(0, 3);
