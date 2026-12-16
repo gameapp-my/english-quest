@@ -21,7 +21,7 @@ function authShell() {
   <div class="auth-card"><div class="logo-mark">EQ</div><h1>English Quest</h1><p class="muted center">ฝึกภาษาอังกฤษครบทุกทักษะ — อ่าน ฟัง เขียน สนทนา<br>สำหรับวัยทำงานและสายสุขภาพ</p>
   <div class="seg" id="atabs"><button data-m="login">เข้าสู่ระบบ</button><button data-m="reg">สมัครใช้งาน</button></div><div id="aform"></div></div>
   <p class="foot muted sm center">ข้อมูลและ PIN เก็บในเครื่องของคุณเท่านั้น</p></div>`;
-  $('#a-theme').onclick = () => { EG.theme.cycle(); $('#a-theme').textContent = EG.theme.icon(); EG.toast('ธีม: ' + EG.theme.label()); };
+  $('#a-theme').onclick = () => { EG.theme.cycle(); $('#a-theme').innerHTML = EG.theme.icon(); EG.toast('ธีม: ' + EG.theme.label()); };
   $$('#atabs button').forEach(b => b.onclick = () => { A.mode = b.dataset.m; A.step = 'name'; A.pin = A.pin1 = ''; renderAuth(); });
   renderAuth();
 }
