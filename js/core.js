@@ -141,7 +141,7 @@ EG.tts = {
       const p = l.split('|'); const en = p[0].trim();
       const em0 = (p[2] || '').trim();
       /* pic = มีภาพเฉพาะตัวตั้งแต่ต้น (ใช้ในเกมทายภาพ); คำที่ไม่มีจะเติมอีโมจิจากตาราง EG_EMOJI หรือไอคอนหมวด */
-      const em = em0 || EMO[en.toLowerCase()] || c.icon || '';
+      const em = em0 || EMO[en.toLowerCase()] || '';
       return { id: c.id + ':' + en, en, th: (p[1] || '').trim(), em, pic: !!em0, cat: c.id, grp: c.grp };
     });
     return { id: c.id, name: c.name, en: c.en, icon: c.icon, grp: c.grp, words };

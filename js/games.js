@@ -6,6 +6,7 @@ const EG = window.EG; const { $, $$, esc, shuffle, sample } = EG;
 /* รายการเกม  needs: words | phrases | dialogs | any */
 EG.GAMES = [
   { id: 'match', name: 'จับคู่คำศัพท์', icon: '🧩', skill: 'vocab', needs: 'words', desc: 'แตะคำอังกฤษแล้วจับคู่กับคำแปลไทย 3 รอบ', tag: 'คำศัพท์' },
+  { id: 'pmatch', name: 'จับคู่ภาพ-อังกฤษ', icon: '🖼️', skill: 'vocab', needs: 'words', desc: 'แตะภาพแล้วจับคู่กับคำอังกฤษที่ตรงกัน', tag: 'คำศัพท์' },
   { id: 'flip', name: 'พลิกไพ่จำคู่', icon: '🃏', skill: 'vocab', needs: 'words', desc: 'เกมความจำ พลิกไพ่หาคู่ EN ↔ ไทย', tag: 'คำศัพท์' },
   { id: 'flash', name: 'บัตรคำศัพท์', icon: '📇', skill: 'vocab', needs: 'any', desc: 'พลิกการ์ด ฟังเสียง แล้วประเมินว่าจำได้ไหม', tag: 'เรียนรู้' },
   { id: 'quiz', name: 'ควิซคำศัพท์', icon: '❓', skill: 'vocab', needs: 'words', desc: 'เลือกคำแปล 10 ข้อ ไทย ↔ อังกฤษ', tag: 'คำศัพท์' },
@@ -42,6 +43,7 @@ EG.startGame = function (id, scope) {
   }
   switch (id) {
     case 'match': return EG.games.match(P);
+    case 'pmatch': return EG.games.match(P, true);
     case 'flip': return EG.games.flip(P);
     case 'flash': return EG.games.flash(P);
     case 'chat': return EG.games.chat(P);
@@ -89,8 +91,17 @@ function clock(st) {
 const wAns = (w, ok) => ({ q: { skill: 'vocab', ref: w.id, prompt: w.en, correct: w.en + ' = ' + w.th, say: w.en }, ok, given: '' });
 
 /* ───── จับคู่ ───── */
-EG.games.match = function (P) {
-  const cfg = { title: 'จับคู่คำศัพท์ · ' + P.label, mode: 'practice', gameId: 'match', scope: P.scope, back: '#/play', again: () => (EG.games.match(P), null) };
+EG.games.match = function (P0, pic) {
+  /* pic=true: จับคู่ภาพ(อีโมจิ) กับคำอังกฤษ — ใช้เฉพาะคำที่มีภาพเฉพาะตัว และไม่ซ้ำอีโมจิกัน; ปกติ: อังกฤษ ↔ ไทย (ไม่มีภาพ) */
+  let P = P0;
+  if (pic) {
+    const seen = new Set(), ws = [];
+    shuffle(P0.words.filter(w => w.pic)).forEach(w => { if (!seen.has(w.em)) { seen.add(w.em); ws.push(w); } });
+    if (ws.length < 4) { EG.toast('หมวดนี้มีภาพไม่พอ ลองเลือกหมวดอื่นหรือ "ทั้งหมด"'); location.hash = '#/play'; return; }
+    P = Object.assign({}, P0, { words: ws });
+  }
+  const gid = pic ? 'pmatch' : 'match', ttl = pic ? 'จับคู่ภาพ-อังกฤษ' : 'จับคู่คำศัพท์';
+  const cfg = { title: ttl + ' · ' + P.label, mode: 'practice', gameId: gid, scope: P.scope, back: '#/play', again: () => (EG.games.match(P0, pic), null) };
   const per = Math.min(6, P.words.length), rounds = Math.min(3, Math.max(1, Math.floor(P.words.length / per)));
   const chosen = EG.weightedPick(P.words, per * rounds); const st = { t0: Date.now(), done: false, r: 0, miss: {}, sel: null, moves: 0 };
   EG.immersive(true); clock(st);
@@ -98,9 +109,9 @@ EG.games.match = function (P) {
   function round() {
     const items = chosen.slice(st.r * per, st.r * per + per); if (!items.length) return end();
     const L = shuffle(items), R = shuffle(items); let left = items.length;
-    view.innerHTML = `<div class="quiz page">${gHead('จับคู่คำศัพท์', 'รอบ ' + (st.r + 1) + '/' + rounds)}<div class="pbar slim"><i style="width:${(st.r / rounds) * 100}%"></i></div><p class="muted center sm">แตะคำอังกฤษ แล้วแตะคำแปลไทยที่ตรงกัน</p>
-    <div class="match"><div class="mcol">${L.map(w => `<button class="mt en" data-id="${esc(w.id)}" data-s="L">${w.em ? `<span class="e">${w.em}</span>` : ''}${esc(w.en)}</button>`).join('')}</div>
-    <div class="mcol">${R.map(w => `<button class="mt th" data-id="${esc(w.id)}" data-s="R">${esc(w.th)}</button>`).join('')}</div></div></div>`;
+    view.innerHTML = `<div class="quiz page">${gHead(ttl, 'รอบ ' + (st.r + 1) + '/' + rounds)}<div class="pbar slim"><i style="width:${(st.r / rounds) * 100}%"></i></div><p class="muted center sm">${pic ? 'แตะภาพ แล้วแตะคำอังกฤษที่ตรงกัน' : 'แตะคำอังกฤษ แล้วแตะคำแปลไทยที่ตรงกัน'}</p>
+    <div class="match"><div class="mcol">${L.map(w => pic ? `<button class="mt en" data-id="${esc(w.id)}" data-s="L" aria-label="ภาพ"><span class="e" style="font-size:2rem;margin:0">${w.em}</span></button>` : `<button class="mt en" data-id="${esc(w.id)}" data-s="L">${esc(w.en)}</button>`).join('')}</div>
+    <div class="mcol">${R.map(w => `<button class="mt th" data-id="${esc(w.id)}" data-s="R">${esc(pic ? w.en : w.th)}</button>`).join('')}</div></div></div>`;
     $('#gtime').textContent = EG.fmtTime((Date.now() - st.t0) / 1000); exitBtn(cfg, st);
     let sel = null;
     $$('.mt').forEach(b => b.onclick = () => {
@@ -135,7 +146,7 @@ EG.games.flip = function (P) {
     const cards = shuffle(items.map(w => ({ id: w.id, s: 'en', w })).concat(items.map(w => ({ id: w.id, s: 'th', w }))));
     let open = [], left = items.length, lock = false;
     view.innerHTML = `<div class="quiz page">${gHead('พลิกไพ่จำคู่', 'รอบ ' + (st.r + 1) + '/' + rounds + ' · พลิก ' + st.moves + ' ครั้ง')}<div class="pbar slim"><i style="width:${(st.r / rounds) * 100}%"></i></div>
-    <div class="flipgrid">${cards.map((c, i) => `<button class="fc" data-i="${i}"><span class="fi"><span class="ff front">?</span><span class="ff back ${c.s}">${c.s === 'en' ? (c.w.em ? `<i>${c.w.em}</i>` : '') + esc(c.w.en) : esc(c.w.th)}</span></span></button>`).join('')}</div></div>`;
+    <div class="flipgrid">${cards.map((c, i) => `<button class="fc" data-i="${i}"><span class="fi"><span class="ff front">?</span><span class="ff back ${c.s}">${c.s === 'en' ? esc(c.w.en) : esc(c.w.th)}</span></span></button>`).join('')}</div></div>`;
     $('#gtime').textContent = EG.fmtTime((Date.now() - st.t0) / 1000); exitBtn(cfg, st);
     $$('.fc').forEach(b => b.onclick = () => {
       if (lock || b.classList.contains('open') || b.classList.contains('matched')) return;

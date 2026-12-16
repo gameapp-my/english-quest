@@ -1163,4 +1163,108 @@ cross the street|🚸
 go past|🚶
 follow the signs|🪧
 dead end|🚧
+pillow|💤
+mattress|🟦
+bed sheet|🏳️
+bunk bed|🪜
+comforter|🧣
+dustpan|🗑️
+mop|🪣
+vacuum cleaner|🌀
+sweep|💨
+detergent|🧼
+bleach|⚪
+disinfectant|🧪
+capsule|🟡
+suppository|🔻
+painkiller|😖
+antibiotic|🦠
+antacid|🔥
+dose|🥄
+cavity|🕳️
+filling|🛠️
+root canal|🌱
+tooth extraction|🧲
+dentures|😬
+gum disease|🩸
+wisdom tooth|🔢
+toothache|😖
+astigmatism|🌀
+glaucoma|🔴
+contact lens|🫧
+eye pressure|🎈
+phlebotomy|💉
+clot|🟥
+cross-match|🔀
+coagulation test|⏱️
+stool occult blood|💩
+edta tube|🟣
+biosafety cabinet|🚧
+urinalysis|🚻
+throat swab|🗣️
+analyzer|🖥️
+blood smear|🎨
+urine test|🚻
+stool test|💩
+sample|🧫
+liver function test|🟤
+kidney function test|🫘
+swab test|🦠
+complete blood count|🔢
+hemoglobin|🔴
+delivery|🏥
+cesarean section|🩺
+fetus|🫄
+breastfeeding|🤱
+diaper|🧷
+postpartum|🌸
+spleen|🟣
+vein|🔵
+joint|🦿
+spine|🧍
+rib|🍖
+insert the needle|💉
+remove the needle|↩️
+subcutaneous|🔽
+vaccination|🛡️
+iv line|〰️
+drip rate|⏱️
+intravenous|💧
+extra bed|➕
+hostel|🎒
+shoulder|🤷
+elbow|🦾
+calf|🏃
+thigh|🍗
+ankle|🦿
+toe|👣
+conditioner|💆
+armchair|💺
+cushion|🟧
+visa|📃
+immigration|👮
+spare tire|🛟
+straight ahead|⤴️
+above|⏫
+opposite|🔁
+across from|↕️
+hepatitis|🟡
+seizure|🌀
+aed|🔋
+iv catheter|🪡
+psychiatrist|🛋️
+psychologist|🗨️
+therapy|🧩
+lane|🛤️
+expressway|🏎️
+tax|🏛️
+invoice|📑
+nursing assistant|🩹
+resident|👨‍🎓
+gate|⛩️
+hallway|🚶
+surgery|🏥
+operation|⚕️
+appendectomy|🩺
 `;
+
