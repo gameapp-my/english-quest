@@ -163,7 +163,7 @@ function startSkill(s, scope) {
 }
 function wordRow(w) {
   const m = EG.isMastered(w.id), st = EG.wStat(w.id);
-  return `<div class="wrow"><div class="we">${w.em || `<span class="ph">${esc((w.en.match(/[A-Za-z0-9]/) || ['•'])[0].toUpperCase())}</span>`}</div><div class="wt"><b>${esc(w.en)}</b><span>${esc(w.th)}</span></div><span class="mdot ${m ? 'm' : st.c + st.w ? 'p' : ''}" title="${m ? 'จำได้แล้ว' : st.c + st.w ? 'กำลังฝึก' : 'ยังไม่เคยฝึก'}"></span><button class="icon-btn sm" data-say="${esc(w.en)}" aria-label="ฟังเสียง">🔊</button></div>`;
+  return `<div class="wrow">${w.em ? `<div class="we">${w.em}</div>` : ''}<div class="wt"><b>${esc(w.en)}</b><span>${esc(w.th)}</span></div><span class="mdot ${m ? 'm' : st.c + st.w ? 'p' : ''}" title="${m ? 'จำได้แล้ว' : st.c + st.w ? 'กำลังฝึก' : 'ยังไม่เคยฝึก'}"></span><button class="icon-btn sm" data-say="${esc(w.en)}" aria-label="ฟังเสียง">🔊</button></div>`;
 }
 function phraseRow(p) { return `<div class="prow"><div class="pt"><b>${esc(p.en)}</b><span>${esc(p.th)}</span></div><button class="icon-btn sm" data-say="${esc(p.en)}" aria-label="ฟังเสียง">🔊</button></div>`; }
 function gameChips(ids, scope) { return `<div class="chips">${ids.map(id => { const g = EG.GMAP[id]; return `<a class="chip2 sk-${g.skill}" href="#/run/${id}/${scope}">${g.icon} ${esc(g.name)}</a>`; }).join('')}</div>`; }
