@@ -1,5 +1,5 @@
 /* Service worker: ใช้งานออฟไลน์ (network-first แล้วสำรองด้วยแคช) */
-const CACHE = 'english-quest-v11';
+const CACHE = 'english-quest-v12';
 const FILES = ['./', 'index.html', 'css/style.css', 'manifest.json', 'icon.svg',
   'js/data-vocab.js', 'js/data-situations-1.js', 'js/data-situations-2.js', 'js/data-vocab-2.js', 'js/data-vocab-3.js', 'js/data-vocab-4.js', 'js/data-situations-5.js', 'js/data-situations-3.js', 'js/data-situations-4.js', 'js/data-emoji.js', 'js/data-icons.js', 'js/data-art.js', 'js/data-reading.js',
   'js/core.js', 'js/engine.js', 'js/games.js', 'js/ui.js'];
